@@ -1,0 +1,33 @@
+digraph "controller" {
+rankdir="LR";
+remincross=true;
+n11 [ shape=octagon, label="clk", color="black", fontcolor="black" ];
+n12 [ shape=octagon, label="enable", color="black", fontcolor="black" ];
+n13 [ shape=octagon, label="input_a", color="black", fontcolor="black" ];
+n14 [ shape=octagon, label="input_b", color="black", fontcolor="black" ];
+n15 [ shape=octagon, label="reset", color="black", fontcolor="black" ];
+n16 [ shape=octagon, label="y", color="black", fontcolor="black" ];
+c20 [ shape=record, label="{{<p17> A|<p18> B}|$61\n$_AND_|{<p19> Y}}" ];
+c21 [ shape=record, label="{{<p17> A|<p18> B}|$62\n$_ANDNOT_|{<p19> Y}}" ];
+c22 [ shape=record, label="{{<p17> A|<p18> B}|$63\n$_AND_|{<p19> Y}}" ];
+c26 [ shape=record, label="{{<p23> C|<p24> D}|$55\n$_DFF_P_|{<p25> Q}}" ];
+x0 [shape=box, style=rounded, label="BUF"];
+x1 [shape=box, style=rounded, label="BUF"];
+x2 [shape=box, style=rounded, label="BUF"];
+x3 [shape=box, style=rounded, label="BUF"];
+x4 [shape=box, style=rounded, label="BUF"];
+x0:e:e -> c20:p17:w [color="black", label=""];
+n11:e -> c26:p23:w [color="black", label=""];
+n12:e -> x1:w:w [color="black", label=""];
+n13:e -> x0:w:w [color="black", label=""];
+n14:e -> x2:w:w [color="black", label=""];
+n15:e -> x3:w:w [color="black", label=""];
+c26:p25:e -> n16:w [color="black", label=""];
+x1:e:e -> c20:p18:w [color="black", label=""];
+x2:e:e -> c21:p17:w [color="black", label=""];
+x3:e:e -> c21:p18:w [color="black", label=""];
+c22:p19:e -> x4:w:w [color="black", label=""];
+c20:p19:e -> c22:p17:w [color="black", label=""];
+c21:p19:e -> c22:p18:w [color="black", label=""];
+x4:e:e -> c26:p24:w [color="black", label=""];
+}
