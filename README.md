@@ -48,7 +48,7 @@ The diagram command needs Graphviz (`sudo apt install graphviz`).
 
 Test cases V01 to V03 are synthetic, defined inside tb.v.
 
-![Waveform](results/waveform_task_2.jepg)
+![Waveform](results/waveform_task_2.jpeg)
 
 In the waveform, y goes high at T8 (first pulse) and at V01 (last pulse). The red x values at the end are the missing-input test V02.
 
